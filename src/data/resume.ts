@@ -195,6 +195,29 @@ export const projects: readonly Project[] = [
     },
   },
   {
+    id: 'fpga-maze-runner',
+    name: 'FPGA Maze Runner',
+    category: {
+      zh: '数字硬件',
+      en: 'DIGITAL HARDWARE',
+    },
+    date: {
+      zh: '2026.11 · 多伦多大学 ECE241 · 开发者',
+      en: 'NOV 2026 · University of Toronto ECE241 · Developer',
+    },
+    tags: ['Verilog', 'DE1-SoC', 'Quartus', 'ModelSim'],
+    title: {
+      zh: '在 DE1-SoC FPGA 上生成迷宫并用 BFS/DFS 寻路',
+      en: 'Maze generation and BFS/DFS search on a DE1-SoC FPGA',
+    },
+    description: {
+      zh: '与队友用 Verilog 在 DE1-SoC FPGA 上实现的迷宫生成与寻路系统。用 LFSR 和栈随机生成 32×32 迷宫，同一种子生成同一迷宫；通过 PS/2 键盘选择起点和终点，基于 FIFO 运行 BFS、基于 LIFO 运行 DFS，借助父节点 RAM 回溯出路径，并在数码管上显示路径长度。迷宫、搜索过程和路径通过 VGA 实时绘制，各模块用 ModelSim 测试。',
+      en: 'A maze generation and search system built in Verilog with a teammate on a DE1-SoC FPGA. An LFSR and a stack carve a random 32×32 maze, and the same seed always carves the same maze. Start and destination are picked with a PS/2 keyboard; BFS runs on a FIFO and DFS on a LIFO, the path is traced back through a parent RAM, and its length is shown on the seven-segment displays. The maze, the search and the path are drawn over VGA as they run, with modules tested in ModelSim.',
+    },
+    openSource: false,
+    tone: '#e2e5df',
+  },
+  {
     id: 'reversi',
     name: 'Reversi AI',
     category: {

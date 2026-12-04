@@ -5,9 +5,15 @@ import { projects } from '../src/data/resume.ts';
 import { renderBrandIcon, renderProjectCard } from './render.ts';
 import type { Project } from '../src/data/types.ts';
 
+const byId = (id: string) => {
+  const project = projects.find((item) => item.id === id);
+  assert.ok(project, `missing project ${id}`);
+  return project;
+};
+
 test('project visuals follow the project when cards are reordered', () => {
-  const semestra = renderProjectCard(projects[2], 'en', 0);
-  const jsh = renderProjectCard(projects[0], 'en', 1);
+  const semestra = renderProjectCard(byId('semestra-next'), 'en', 0);
+  const jsh = renderProjectCard(byId('jsh'), 'en', 1);
 
   assert.match(semestra, /Semestra-Next/);
   assert.match(semestra, /class="screenshot-window"/);
@@ -19,11 +25,22 @@ test('project visuals follow the project when cards are reordered', () => {
 });
 
 test('repo-less Reversi cards do not create null or empty links', () => {
-  const html = renderProjectCard(projects[1], 'en', 2);
+  const html = renderProjectCard(byId('reversi'), 'en', 2);
 
   assert.match(html, /Reversi AI/);
   assert.doesNotMatch(html, /href=/);
   assert.doesNotMatch(html, /\/null/);
+});
+
+test('FPGA Maze Runner is listed without a source link', () => {
+  const maze = byId('fpga-maze-runner');
+  assert.equal(maze.openSource, false);
+  assert.equal(maze.repository, undefined);
+  for (const lang of ['en', 'zh'] as const) {
+    const html = renderProjectCard(maze, lang, 1);
+    assert.match(html, /FPGA Maze Runner/);
+    assert.doesNotMatch(html, /href=/);
+  }
 });
 
 test('the projects section lists Semestra-Next instead of the original Semestra', () => {
@@ -38,7 +55,7 @@ test('the projects section lists Semestra-Next instead of the original Semestra'
 });
 
 test('projects without bespoke artwork fall back to their brand mark', () => {
-  const html = renderProjectCard(projects[3], 'en', 3);
+  const html = renderProjectCard(byId('ischedule'), 'en', 3);
 
   assert.match(html, /class="project-visual monogram-visual"/);
   assert.match(html, /data-brand="Python"/);
@@ -46,7 +63,7 @@ test('projects without bespoke artwork fall back to their brand mark', () => {
 
 test('generic repo-less projects remain semantic text content', () => {
   const generic: Project = {
-    ...projects[2],
+    ...byId('semestra-next'),
     id: 'course-notes',
     name: 'Course Notes',
     repository: undefined,
@@ -60,7 +77,7 @@ test('generic repo-less projects remain semantic text content', () => {
 
 test('external repository links use the repository owner and name', () => {
   const external: Project = {
-    ...projects[2],
+    ...byId('semestra-next'),
     id: 'external-project',
     name: 'External Project',
     repository: { owner: 'other-owner', name: 'other-repo' },
@@ -72,8 +89,8 @@ test('external repository links use the repository owner and name', () => {
 });
 
 test('project copy renders in both supported locales', () => {
-  const zh = renderProjectCard(projects[0], 'zh', 0);
-  const en = renderProjectCard(projects[0], 'en', 0);
+  const zh = renderProjectCard(byId('jsh'), 'zh', 0);
+  const en = renderProjectCard(byId('jsh'), 'en', 0);
 
   assert.match(zh, /系统开发/);
   assert.match(zh, /纯 Rust 编写的 Unix Shell Demo/);
